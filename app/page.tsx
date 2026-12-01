@@ -22,10 +22,10 @@ export default function Home() {
       <div className="entry-grain" />
       <div className="entry-glow entry-glow-one" /><div className="entry-glow entry-glow-two" />
       <div className="entry-frame">
-        <div className="entry-topline"><span>DK / PERSONAL PORTFOLIO</span><span>INDEPENDENTLY BUILT</span></div>
+        <div className="entry-topline"><span>DIVYANKA KIROLA</span><span>CYBERSECURITY PORTFOLIO</span></div>
         <div className="entry-content">
-          <div className="entry-photo-wrap"><div className="entry-photo-ring" /><img className="entry-photo" src="/divyanka-entry.webp" alt="Divyanka Kirola" /><span className="entry-photo-tag">CYBERSECURITY · DIGITAL FORENSICS</span></div>
-          <div className="entry-copy"><p className="entry-kicker"><i /> CYBERSECURITY / DIGITAL FORENSICS</p><h1>Divyanka<br/><em>Kirola<span>.</span></em></h1><p className="entry-description">From digital forensics to network defence — I turn technical curiosity into tools, experiments and real-world impact.</p><button className="entry-button" onClick={() => setEntered(true)}>EXPLORE MY WORK <span>↗</span></button><p className="entry-hint">CYBERSECURITY / DIGITAL FORENSICS / COMMUNITY</p></div>
+          <div className="entry-photo-wrap"><div className="entry-photo-ring" /><img className="entry-photo" src="/leadership/div7.jpeg" alt="Divyanka Kirola" /><span className="entry-photo-tag">CYBERSECURITY · DIGITAL FORENSICS</span></div>
+          <div className="entry-copy"><p className="entry-kicker"><i /> DIGITAL FORENSICS · SECURITY RESEARCH</p><h1>Divyanka<br/><em>Kirola<span>.</span></em></h1><p className="entry-description">I investigate. I build. I make things work better. Exploring the edges of cybersecurity, digital forensics and technology.</p><button className="entry-button" onClick={() => setEntered(true)}>ENTER THE EXPERIENCE <span>↗</span></button><p className="entry-hint">CYBERSECURITY / DIGITAL FORENSICS / COMMUNITY</p></div>
         </div>
         <div className="entry-bottomline"><span>01 — THE INTRODUCTION</span><span>SCROLL LESS · EXPLORE MORE</span></div>
       </div>
@@ -77,7 +77,7 @@ export default function Home() {
         <div className="flip-card-grid">{projects.map((project) => <details className="flip-card" key={project.n}>
           <summary onTouchStart={(e) => { e.preventDefault(); const card = e.currentTarget.parentElement as HTMLDetailsElement | null; if (card) card.open = !card.open; }} className={"flip-card-inner card-"+project.visual}>
             <div className="flip-front"><div className="flip-card-top"><span>PROJECT / {project.n}</span><span className="flip-open">↗</span></div><div className="flip-art"><span className="flip-art-mark">{project.visual==="forensic"?"FX":project.visual==="ctf"?"{ }":project.visual==="network"?"⌁":project.visual==="vision"?"✳":"◎"}</span><span className="flip-art-caption">{project.type}</span></div><div className="flip-front-bottom"><h3>{project.name}</h3><span>EXPLORE PROJECT <b>↗</b></span></div></div>
-            <div className="flip-back"><span className="flip-back-kicker">THE BUILD / {project.n}</span><h3>{project.name}</h3><p>{project.desc}</p><div className="tag-list">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><div className="flip-links"><a href={project.href} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}>SOURCE CODE ↗</a>{project.live&&<a href={project.live} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}>LIVE PROJECT ↗</a>}</div><span className="flip-back-hint">BACK TO OVERVIEW ↻</span></div>
+            <div className="flip-back"><span className="flip-back-kicker">THE BUILD / {project.n}</span><h3>{project.name}</h3><p>{project.desc}</p><div className="tag-list">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><div className="flip-links"><a href={project.href} target="_blank" rel="noreferrer" onPointerDown={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()}>SOURCE CODE ↗</a>{project.live&&<a href={project.live} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}>LIVE PROJECT ↗</a>}</div><span className="flip-back-hint">BACK TO OVERVIEW ↻</span></div>
           </summary>
         </details>)}</div>
       </section>
