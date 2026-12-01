@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import Link from "next/link";
 import About from "./components/About";
 import Contact from "./components/Contact";
@@ -14,6 +16,22 @@ const projects = [
 const skills = ["Python", "JavaScript", "C / C++", "SQL", "Kali Linux", "Nmap", "Burp Suite", "Wireshark", "Autopsy", "FTK Imager", "Git & GitHub", "Network Security"];
 
 export default function Home() {
+  const [entered, setEntered] = useState(false);
+  if (!entered) return (
+    <main className="entry-screen">
+      <div className="entry-grain" />
+      <div className="entry-glow entry-glow-one" /><div className="entry-glow entry-glow-two" />
+      <div className="entry-frame">
+        <div className="entry-topline"><span>DK / PERSONAL PORTFOLIO</span><span>EST. 2026</span></div>
+        <div className="entry-content">
+          <div className="entry-photo-wrap"><div className="entry-photo-ring" /><img className="entry-photo" src="/photo_div_port.png" alt="Divyanka Kirola" /><span className="entry-photo-tag">CYBERSECURITY · DIGITAL FORENSICS</span></div>
+          <div className="entry-copy"><p className="entry-kicker"><i /> A LITTLE WORLD BUILT BY</p><h1>Divyanka<br/><em>Kirola<span>.</span></em></h1><p className="entry-description">Curious mind. Cybersecurity enthusiast. Builder of things that make the digital world a little safer.</p><button className="entry-button" onClick={() => setEntered(true)}>ENTER PORTFOLIO <span>↗</span></button><p className="entry-hint">CLICK TO EXPLORE · TAKE YOUR TIME</p></div>
+        </div>
+        <div className="entry-bottomline"><span>01 — THE INTRODUCTION</span><span>SCROLL LESS · EXPLORE MORE</span></div>
+      </div>
+      <span className="entry-side-note">INDEPENDENTLY CURIOUS / ALWAYS LEARNING</span>
+    </main>
+  );
   return (
     <main className="site-shell min-h-screen overflow-hidden">
       <Navbar />
@@ -56,18 +74,12 @@ export default function Home() {
 
       <section id="work" className="section-wrap work-section">
         <div className="section-heading"><div><p className="eyebrow">01 / SELECTED WORK</p><h2>Things I&apos;ve<br/><span>built<span className="violet-dot">.</span></span></h2></div><p className="section-intro">A collection of experiments, tools and platforms across digital forensics, cybersecurity, network defence and computer vision.</p></div>
-        <div className="project-list">{projects.map((project) => <article className="project-row" key={project.n}>
-          <div className="project-number">{project.n}</div>
-          <div className="project-content"><div className="project-copy"><p className="project-type">{project.type}</p><h3>{project.name}</h3><p className="project-description">{project.desc}</p><div className="tag-list">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><div className="project-links"><a href={project.href} target="_blank" rel="noreferrer">SOURCE CODE <span>↗</span></a>{project.live && <a href={project.live} target="_blank" rel="noreferrer">LIVE PROJECT <span>↗</span></a>}</div></div>
-          <div className={"project-visual visual-"+project.visual}><div className="visual-noise"/><div className="visual-inner">
-            {project.visual==="forensic" && <><div className="visual-kicker">EVIDENCE WORKSPACE <span>● LIVE</span></div><div className="fx-mark">FX<span>.</span></div><div className="fx-grid"><div><small>HASH VERIFY</small><b>SHA-256</b></div><div><small>METADATA</small><b>EXTRACT</b></div><div><small>CHAIN OF CUSTODY</small><b>TRACKED</b></div><div><small>REPORTS</small><b>GENERATE</b></div></div></>}
-            {project.visual==="ctf" && <><div className="visual-kicker">ROOT ACCESS / CHALLENGE MODE</div><div className="ctf-symbol">{"{ }"}</div><b className="visual-big">FIND. EXPLOIT.<br/>CAPTURE.</b><div className="ctf-lines"><span>WEB EXPLOITATION</span><span>CRYPTOGRAPHY</span><span>DIGITAL FORENSICS</span></div></>}
-            {project.visual==="network" && <><div className="visual-kicker">NETWORK TELEMETRY <span>● MONITORING</span></div><div className="network-pulse"><i/><i/><i/><i/><i/></div><div className="packet-list"><span>192.168.1.10 <b>TCP / NORMAL</b></span><span>10.0.0.45 <b className="alert-text">ALERT / REVIEW</b></span><span>192.168.1.32 <b>UDP / NORMAL</b></span></div></>}
-            {project.visual==="vision" && <><div className="visual-kicker">COMPUTER VISION / REAL TIME</div><div className="hand-symbol">✋</div><b className="visual-big">GESTURE<br/>DETECTED</b><span className="vision-coord">x: 0.482 / y: 0.317</span></>}
-            {project.visual==="soc" && <><div className="visual-kicker">SECURITY OPERATIONS CENTER</div><div className="soc-orbit"><i/><i/><i/><b>AI</b></div><div className="ctf-lines"><span>WAZUH → THEHIVE</span><span>CORTEX → SHUFFLE SOAR</span></div></>}
-          </div></div>
-          </div>
-        </article>)}</div>
+        <div className="flip-card-grid">{projects.map((project) => <details className="flip-card" key={project.n}>
+          <summary className={"flip-card-inner card-"+project.visual}>
+            <div className="flip-front"><div className="flip-card-top"><span>PROJECT / {project.n}</span><span className="flip-open">↗</span></div><div className="flip-art"><span className="flip-art-mark">{project.visual==="forensic"?"FX":project.visual==="ctf"?"{ }":project.visual==="network"?"⌁":project.visual==="vision"?"✳":"◎"}</span><span className="flip-art-caption">{project.type}</span></div><div className="flip-front-bottom"><h3>{project.name}</h3><span>CLICK TO FLIP <b>↻</b></span></div></div>
+            <div className="flip-back"><span className="flip-back-kicker">THE BUILD / {project.n}</span><h3>{project.name}</h3><p>{project.desc}</p><div className="tag-list">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><div className="flip-links"><a href={project.href} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}>SOURCE CODE ↗</a>{project.live&&<a href={project.live} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}>LIVE PROJECT ↗</a>}</div><span className="flip-back-hint">CLICK TO TURN BACK ↻</span></div>
+          </summary>
+        </details>)}</div>
       </section>
 
       <section className="interlude"><div className="interlude-grid"/><p className="eyebrow">THE WAY I SEE IT</p><h2>Security is not<br/>just studied<span>.</span><br/><em>It&apos;s built.</em></h2><p>Curiosity is the starting point. Building, testing and sharing is how I make it count.</p></section>
