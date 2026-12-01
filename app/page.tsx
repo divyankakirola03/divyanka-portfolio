@@ -3,559 +3,78 @@ import About from "./components/About";
 import Contact from "./components/Contact";
 import Navbar from "./components/navbar";
 
+const projects = [
+  { n: "01", type: "DIGITAL FORENSICS / FLAGSHIP", name: "ForensiX", desc: "A digital forensics investigation platform for evidence analysis, MD5 and SHA-256 verification, metadata and EXIF extraction, chain of custody, duplicate detection and investigation reports.", stack: ["Python", "Flask", "SQLite", "ExifTool"], href: "https://github.com/divyankakirola03/ForensiX-Digital-Forensics-Platform", live: "https://forensix-digital-forensics-platform-2.onrender.com", visual: "forensic" },
+  { n: "02", type: "CYBERSECURITY / CTF", name: "CTF Platform", desc: "A challenge-driven environment for practical security learning, technical exploration and Capture The Flag experiences.", stack: ["CTF", "Web Security", "Cryptography"], href: "https://github.com/divyankakirola03/ctf-platform-v2", visual: "ctf" },
+  { n: "03", type: "NETWORK SECURITY / PYTHON", name: "Network IDS", desc: "A Python-based intrusion detection system focused on monitoring network activity and identifying suspicious traffic patterns.", stack: ["Python", "Scapy", "Network Security"], href: "https://github.com/divyankakirola03/network-ids", visual: "network" },
+  { n: "04", type: "COMPUTER VISION / PYTHON", name: "Hand Gesture Recognition", desc: "A real-time computer vision project that recognises hand gestures and maps them to interactive actions.", stack: ["Python", "OpenCV", "MediaPipe"], href: "https://github.com/divyankakirola03/HandGestureProject", visual: "vision" },
+  { n: "05", type: "SECURITY AUTOMATION / SOC", name: "SOC AI Automation", desc: "An AI-powered security operations concept integrating Wazuh, TheHive, Cortex, Shuffle SOAR and machine-learning workflows.", stack: ["Wazuh", "TheHive", "Cortex", "Shuffle SOAR"], href: "https://github.com/divyankakirola03/SOC-AI-Automation-Platform", visual: "soc" },
+];
+
+const skills = ["Python", "JavaScript", "C / C++", "SQL", "Kali Linux", "Nmap", "Burp Suite", "Wireshark", "Autopsy", "FTK Imager", "Git & GitHub", "Network Security"];
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#f7f5f0] text-[#111]">
+    <main className="site-shell min-h-screen overflow-hidden">
       <Navbar />
-
-      {/* HERO */}
-      <section
-        id="home"
-        className="grid min-h-[calc(100vh-73px)] items-center gap-10 overflow-hidden px-5 py-10 sm:px-6 sm:py-14 md:px-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-16"
-      >
-        <div>
-          <p className="mb-6 text-xs uppercase tracking-[0.35em] text-black/45">
-            Cybersecurity Portfolio
-          </p>
-
-          <h1 className="font-serif text-[15vw] leading-[0.86] tracking-[-0.05em] sm:text-7xl md:text-8xl lg:text-[6.5rem] lg:leading-[0.82] xl:text-[7.5rem]">
-            Divyanka
-            <br />
-            Kirola
-          </h1>
-
-          <p className="mt-10 max-w-xl text-base leading-relaxed text-black/60 md:text-lg">
-            Building at the intersection of cybersecurity, digital forensics,
-            network security and technology — while creating practical tools,
-            platforms and security-focused communities.
-          </p>
-
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            <a
-              href="#work"
-              className="rounded-full bg-black px-4 py-3 text-center text-sm text-white transition hover:scale-105 sm:px-6"
-            >
-              View My Work
-            </a>
-
-            <a
-              href="#about"
-              className="rounded-full border border-black px-4 py-3 text-center text-sm transition hover:bg-black hover:text-white sm:px-6"
-            >
-              Know More
-            </a>
+      <section id="home" className="hero-section relative flex min-h-[calc(100svh-76px)] items-center px-5 py-20 sm:px-8 lg:px-16">
+        <div className="hero-grid absolute inset-0" />
+        <div className="hero-orb orb-one" /><div className="hero-orb orb-two" />
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.1fr_.9fr]">
+          <div className="hero-copy">
+            <div className="eyebrow mb-7"><span className="status-dot" /> CYBERSECURITY PORTFOLIO <span className="eyebrow-line" /> 2026</div>
+            <p className="mb-4 text-sm font-medium tracking-[.18em] text-violet-300">HELLO, WORLD. I&apos;M</p>
+            <h1 className="hero-name">Divyanka<br/><span>Kirola<span className="name-period">.</span></span></h1>
+            <p className="hero-description mt-8 max-w-xl">I build at the intersection of <strong>cybersecurity</strong>, digital forensics and technology — turning curiosity into practical tools, secure systems and communities that learn together.</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href="#work" className="button-primary">Explore my work <span>↗</span></a>
+              <a href="#contact" className="button-ghost">Let&apos;s connect</a>
+            </div>
+            <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-xs tracking-wide text-white/40"><span>⌁ DIGITAL FORENSICS</span><span>⌁ NETWORK SECURITY</span><span>⌁ COMMUNITY LEADERSHIP</span></div>
           </div>
-
-          <div className="mt-12 flex items-center gap-4">
-            <div className="h-px w-12 bg-black/30" />
-
-            <p className="text-[10px] uppercase tracking-[0.3em] text-black/40">
-              Scroll to explore
-            </p>
+          <div className="hero-console-wrap">
+            <div className="console-glow" />
+            <div className="hero-console">
+              <div className="console-top"><div className="console-dots"><i/><i/><i/></div><span>divyanka@kali: ~/portfolio</span><span className="console-lock">⌑ SECURE</span></div>
+              <div className="console-body">
+                <p className="terminal-muted">┌──(divyanka㉿kali)-[~]</p><p className="terminal-muted">└─$ whoami</p>
+                <p className="terminal-output">cybersecurity_builder</p>
+                <p className="terminal-muted mt-5">└─$ cat profile.json</p>
+                <div className="terminal-json"><p><b>{"{"}</b></p><p><span>&quot;name&quot;</span>: <em>&quot;Divyanka Kirola&quot;</em>,</p><p><span>&quot;focus&quot;</span>: <em>&quot;Digital Forensics&quot;</em>,</p><p><span>&quot;role&quot;</span>: <em>&quot;Builder &amp; Community Lead&quot;</em>,</p><p><span>&quot;status&quot;</span>: <em className="online-text">&quot;Always exploring&quot;</em></p><p><b>{"}"}</b></p></div>
+                <p className="terminal-muted mt-5">└─$ <span className="terminal-cursor">█</span></p>
+              </div>
+              <div className="console-footer"><span><i className="status-dot"/> SYSTEM ONLINE</span><span>DELHI NCR, INDIA</span></div>
+            </div>
+            <div className="float-chip chip-top"> <span>✳</span> curious by default</div>
+            <div className="float-chip chip-bottom"><span className="chip-pulse"/> building something useful</div>
           </div>
         </div>
-
-        {/* HERO CARDS */}
-        <div className="mx-auto grid w-full max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="flex min-h-[180px] flex-col justify-between rounded-[30px] bg-white p-5 shadow-sm transition duration-500 hover:-translate-y-2">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-black/40">
-              About Me
-            </p>
-
-            <div>
-              <p className="font-serif text-2xl">Security.</p>
-
-              <p className="mt-2 text-sm leading-relaxed text-black/50">
-                Student.
-                <br />
-                Builder.
-                <br />
-                Leader.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex min-h-[190px] sm:mt-10 sm:min-h-[220px] flex-col justify-between rounded-[30px] bg-[#4f7cff] p-5 text-white transition duration-500 hover:-translate-y-2">
-            <p className="text-[10px] uppercase tracking-[0.25em] opacity-60">
-              Flagship Project
-            </p>
-
-            <div>
-              <p className="font-serif text-2xl">ForensiX</p>
-
-              <p className="mt-2 text-xs leading-relaxed opacity-70">
-                Digital Forensics Platform
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/leadership"
-            className="group flex min-h-[180px] flex-col justify-between rounded-[30px] bg-[#ffcf3f] p-5 transition duration-500 hover:-translate-y-2"
-          >
-            <p className="text-[10px] uppercase tracking-[0.25em] text-black/45">
-              Leadership
-            </p>
-
-            <div>
-              <p className="font-serif text-2xl">CyberZee</p>
-
-              <p className="mt-2 text-xs text-black/55">
-                Lead
-                <br />
-                2025–Present
-              </p>
-
-              <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-black/50 transition group-hover:translate-x-1">
-                Explore Leadership →
-              </p>
-            </div>
-          </Link>
-
-          <div className="flex min-h-[165px] sm:-mt-4 flex-col justify-between rounded-[30px] bg-[#ff8fa3] p-5 transition duration-500 hover:-translate-y-2">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-black/45">
-              Research
-            </p>
-
-            <p className="font-serif text-2xl">OSINT</p>
-          </div>
-
-          <div className="flex min-h-[210px] flex-col justify-between rounded-[30px] bg-[#d8e7d2] p-5 transition duration-500 hover:-translate-y-2">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-black/45">
-              Field
-            </p>
-
-            <div>
-              <p className="font-serif text-xl">
-                Digital
-                <br />
-                Forensics
-              </p>
-
-              <p className="mt-3 text-xs leading-relaxed text-black/50">
-                FTK Imager
-                <br />
-                Autopsy
-                <br />
-                ExifTool
-              </p>
-            </div>
-          </div>
-
-          <div className="flex min-h-[180px] sm:-mt-6 flex-col justify-between rounded-[30px] bg-[#111] p-5 text-white transition duration-500 hover:-translate-y-2">
-            <p className="text-[10px] uppercase tracking-[0.25em] opacity-50">
-              Toolkit
-            </p>
-
-            <div>
-              <p className="font-serif text-xl">
-                Network
-                <br />
-                Security
-              </p>
-
-              <p className="mt-3 text-xs opacity-50">
-                Nmap · Wireshark
-              </p>
-            </div>
-          </div>
-        </div>
+        <a href="#work" className="scroll-cue"><span/> SCROLL TO EXPLORE</a>
       </section>
 
-      {/* SELECTED WORK */}
-      <section
-        id="work"
-        className="border-t border-black/10 px-5 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24 lg:px-16"
-      >
-        <div className="mb-16 flex items-end justify-between gap-10">
-          <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.35em] text-black/40">
-              Selected Work
-            </p>
+      <section className="signal-strip"><div className="signal-track"><span>BUILD WITH PURPOSE ✳</span><span>THINK LIKE AN INVESTIGATOR ✳</span><span>SECURE BY DESIGN ✳</span><span>LEARN. BUILD. SHARE. ✳</span><span>BUILD WITH PURPOSE ✳</span><span>THINK LIKE AN INVESTIGATOR ✳</span></div></section>
 
-            <h2 className="font-serif text-4xl leading-[0.95] tracking-tight sm:text-5xl md:text-7xl">
-              Things I&apos;ve
-              <br />
-              built.
-            </h2>
-          </div>
-
-          <p className="hidden max-w-sm text-right text-sm leading-relaxed text-black/50 md:block">
-            Selected projects across digital forensics, cybersecurity
-            platforms, network security and computer vision.
-          </p>
-        </div>
-
-        {/* PROJECT 01 — FORENSIX */}
-        <article className="group grid gap-8 border-t border-black/15 py-10 sm:py-14 md:grid-cols-[0.1fr_0.9fr]">
-          <p className="text-sm text-black/35">01</p>
-
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="mb-4 text-xs uppercase tracking-[0.3em] text-black/40">
-                Digital Forensics · Flagship Project
-              </p>
-
-              <h3 className="font-serif text-4xl tracking-tight sm:text-5xl md:text-6xl">
-                ForensiX
-              </h3>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-black/55">
-                A digital forensics investigation platform for evidence
-                analysis, forensic hashing, metadata and EXIF extraction,
-                duplicate evidence detection, case management and PDF
-                investigation reports.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-2">
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Python
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Flask
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  SQLite
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Digital Forensics
-                </span>
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="https://forensix-digital-forensics-platform-2.onrender.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-black px-6 py-3 text-sm text-white transition duration-300 hover:scale-105"
-                >
-                  Live Project ↗
-                </a>
-
-                <a
-                  href="https://github.com/divyankakirola03/ForensiX-Digital-Forensics-Platform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-black/30 px-6 py-3 text-sm transition duration-300 hover:bg-black hover:text-white"
-                >
-                  View Repository ↗
-                </a>
-              </div>
-            </div>
-
-            <div className="relative min-h-[350px] sm:min-h-[430px] overflow-hidden rounded-[36px] bg-[#111] p-6 text-white transition-all duration-500 group-hover:rounded-[60px] md:p-10">
-              <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.3em] text-white/40">
-                    Investigation Platform
-                  </p>
-
-                  <p className="mt-2 font-serif text-3xl">ForensiX</p>
-                </div>
-
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20">
-                  FX
-                </div>
-              </div>
-
-              <div className="mt-8 grid grid-cols-2 gap-3">
-                <div className="rounded-[22px] bg-white/10 p-5">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">
-                    Evidence
-                  </p>
-
-                  <p className="mt-6 font-serif text-2xl sm:text-3xl">Analyse</p>
-                </div>
-
-                <div className="rounded-[22px] bg-[#4f7cff] p-5">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/60">
-                    Hashing
-                  </p>
-
-                  <p className="mt-6 font-serif text-2xl sm:text-3xl">Verify</p>
-                </div>
-
-                <div className="rounded-[22px] bg-[#d8e7d2] p-5 text-black">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-black/40">
-                    Metadata
-                  </p>
-
-                  <p className="mt-6 font-serif text-2xl sm:text-3xl">Extract</p>
-                </div>
-
-                <div className="rounded-[22px] bg-[#ffcf3f] p-5 text-black">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-black/40">
-                    Reports
-                  </p>
-
-                  <p className="mt-6 font-serif text-2xl sm:text-3xl">Document</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        {/* PROJECT 02 — CTF PLATFORM */}
-        <article className="group grid gap-8 border-t border-black/15 py-10 sm:py-14 md:grid-cols-[0.1fr_0.9fr]">
-          <p className="text-sm text-black/35">02</p>
-
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="mb-4 text-xs uppercase tracking-[0.3em] text-black/40">
-                Cybersecurity · CTF Platform
-              </p>
-
-              <h3 className="font-serif text-4xl tracking-tight sm:text-5xl md:text-6xl">
-                CTF Platform
-              </h3>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-black/55">
-                A cybersecurity challenge platform created for practical
-                security learning and Capture The Flag experiences through
-                challenge-based exploration and problem solving.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-2">
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  CTF
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Cybersecurity
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Security Learning
-                </span>
-              </div>
-
-              <div className="mt-8">
-                <a
-                  href="https://github.com/divyankakirola03/ctf-platform-v2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block rounded-full border border-black/30 px-6 py-3 text-sm transition duration-300 hover:bg-black hover:text-white"
-                >
-                  View Repository ↗
-                </a>
-              </div>
-            </div>
-
-            <div className="flex min-h-[340px] sm:min-h-[400px] items-center justify-center overflow-hidden rounded-[36px] bg-[#4f7cff] p-8 text-white transition-all duration-500 group-hover:rounded-[60px]">
-              <div className="w-full max-w-md">
-                <p className="text-xs uppercase tracking-[0.35em] text-white/50">
-                  Capture The Flag
-                </p>
-
-                <h4 className="mt-5 font-serif text-5xl leading-tight">
-                  Find.
-                  <br />
-                  Exploit.
-                  <br />
-                  Capture.
-                </h4>
-
-                <div className="mt-10 space-y-3">
-                  <div className="flex items-center justify-between rounded-full border border-white/20 px-5 py-3 text-sm">
-                    <span>Web Security</span>
-                    <span>01</span>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-full border border-white/20 px-5 py-3 text-sm">
-                    <span>Cryptography</span>
-                    <span>02</span>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-full border border-white/20 px-5 py-3 text-sm">
-                    <span>Forensics</span>
-                    <span>03</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        {/* PROJECT 03 — NETWORK IDS */}
-        <article className="group grid gap-8 border-t border-black/15 py-10 sm:py-14 md:grid-cols-[0.1fr_0.9fr]">
-          <p className="text-sm text-black/35">03</p>
-
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="mb-4 text-xs uppercase tracking-[0.3em] text-black/40">
-                Network Security · Python
-              </p>
-
-              <h3 className="font-serif text-4xl tracking-tight sm:text-5xl md:text-6xl">
-                Network IDS
-              </h3>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-black/55">
-                A Python-based Network Intrusion Detection System focused on
-                monitoring network activity and identifying potentially
-                suspicious behaviour in traffic.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-2">
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Python
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  IDS
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Network Security
-                </span>
-              </div>
-
-              <div className="mt-8">
-                <a
-                  href="https://github.com/divyankakirola03/network-ids"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block rounded-full border border-black/30 px-6 py-3 text-sm transition duration-300 hover:bg-black hover:text-white"
-                >
-                  View Repository ↗
-                </a>
-              </div>
-            </div>
-
-            <div className="flex min-h-[340px] sm:min-h-[400px] items-center justify-center overflow-hidden rounded-[36px] bg-[#d8e7d2] p-8 transition-all duration-500 group-hover:rounded-[60px]">
-              <div className="w-full max-w-md">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.3em] text-black/40">
-                      Network Monitor
-                    </p>
-
-                    <p className="mt-2 font-serif text-3xl">
-                      Traffic Analysis
-                    </p>
-                  </div>
-
-                  <div className="h-3 w-3 animate-pulse rounded-full bg-black" />
-                </div>
-
-                <div className="mt-10 space-y-3 font-mono text-xs">
-                  <div className="rounded-[18px] bg-white/60 p-4">
-                    192.168.1.10 → TCP → NORMAL
-                  </div>
-
-                  <div className="rounded-[18px] bg-white/60 p-4">
-                    192.168.1.21 → UDP → NORMAL
-                  </div>
-
-                  <div className="rounded-[18px] bg-[#ff8fa3] p-4">
-                    10.0.0.45 → ALERT → SUSPICIOUS
-                  </div>
-
-                  <div className="rounded-[18px] bg-white/60 p-4">
-                    192.168.1.32 → TCP → NORMAL
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        {/* PROJECT 04 — HAND GESTURE */}
-        <article className="group grid gap-8 border-y border-black/15 py-10 sm:py-14 md:grid-cols-[0.1fr_0.9fr]">
-          <p className="text-sm text-black/35">04</p>
-
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="mb-4 text-xs uppercase tracking-[0.3em] text-black/40">
-                Computer Vision · Python
-              </p>
-
-              <h3 className="font-serif text-4xl tracking-tight sm:text-5xl md:text-6xl">
-                Hand Gesture
-                <br />
-                Project
-              </h3>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-black/55">
-                A Python computer vision project exploring real-time hand
-                gesture recognition and visual interaction.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-2">
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Python
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Computer Vision
-                </span>
-
-                <span className="rounded-full border border-black/20 px-4 py-2 text-xs">
-                  Gesture Recognition
-                </span>
-              </div>
-
-              <div className="mt-8">
-                <a
-                  href="https://github.com/divyankakirola03/HandGestureProject"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block rounded-full border border-black/30 px-6 py-3 text-sm transition duration-300 hover:bg-black hover:text-white"
-                >
-                  View Repository ↗
-                </a>
-              </div>
-            </div>
-
-            <div className="flex min-h-[340px] sm:min-h-[400px] items-center justify-center overflow-hidden rounded-[36px] bg-[#ffcf3f] p-8 transition-all duration-500 group-hover:rounded-[60px]">
-              <div className="text-center">
-                <p className="text-xs uppercase tracking-[0.35em] text-black/40">
-                  Computer Vision
-                </p>
-
-                <div className="my-8 text-8xl">
-                  ✋
-                </div>
-
-                <p className="font-serif text-4xl">
-                  Gesture Detected
-                </p>
-
-                <p className="mt-4 text-sm text-black/50">
-                  Real-time visual interaction
-                </p>
-              </div>
-            </div>
-          </div>
-        </article>
+      <section id="work" className="section-wrap work-section">
+        <div className="section-heading"><div><p className="eyebrow">01 / SELECTED WORK</p><h2>Things I&apos;ve<br/><span>built<span className="violet-dot">.</span></span></h2></div><p className="section-intro">A collection of experiments, tools and platforms across digital forensics, cybersecurity, network defence and computer vision.</p></div>
+        <div className="project-list">{projects.map((project) => <article className="project-row" key={project.n}>
+          <div className="project-number">{project.n}</div>
+          <div className="project-content"><div className="project-copy"><p className="project-type">{project.type}</p><h3>{project.name}</h3><p className="project-description">{project.desc}</p><div className="tag-list">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><div className="project-links"><a href={project.href} target="_blank" rel="noreferrer">SOURCE CODE <span>↗</span></a>{project.live && <a href={project.live} target="_blank" rel="noreferrer">LIVE PROJECT <span>↗</span></a>}</div></div>
+          <div className={"project-visual visual-"+project.visual}><div className="visual-noise"/><div className="visual-inner">
+            {project.visual==="forensic" && <><div className="visual-kicker">EVIDENCE WORKSPACE <span>● LIVE</span></div><div className="fx-mark">FX<span>.</span></div><div className="fx-grid"><div><small>HASH VERIFY</small><b>SHA-256</b></div><div><small>METADATA</small><b>EXTRACT</b></div><div><small>CHAIN OF CUSTODY</small><b>TRACKED</b></div><div><small>REPORTS</small><b>GENERATE</b></div></div></>}
+            {project.visual==="ctf" && <><div className="visual-kicker">ROOT ACCESS / CHALLENGE MODE</div><div className="ctf-symbol">{"{ }"}</div><b className="visual-big">FIND. EXPLOIT.<br/>CAPTURE.</b><div className="ctf-lines"><span>WEB EXPLOITATION</span><span>CRYPTOGRAPHY</span><span>DIGITAL FORENSICS</span></div></>}
+            {project.visual==="network" && <><div className="visual-kicker">NETWORK TELEMETRY <span>● MONITORING</span></div><div className="network-pulse"><i/><i/><i/><i/><i/></div><div className="packet-list"><span>192.168.1.10 <b>TCP / NORMAL</b></span><span>10.0.0.45 <b className="alert-text">ALERT / REVIEW</b></span><span>192.168.1.32 <b>UDP / NORMAL</b></span></div></>}
+            {project.visual==="vision" && <><div className="visual-kicker">COMPUTER VISION / REAL TIME</div><div className="hand-symbol">✋</div><b className="visual-big">GESTURE<br/>DETECTED</b><span className="vision-coord">x: 0.482 / y: 0.317</span></>}
+            {project.visual==="soc" && <><div className="visual-kicker">SECURITY OPERATIONS CENTER</div><div className="soc-orbit"><i/><i/><i/><b>AI</b></div><div className="ctf-lines"><span>WAZUH → THEHIVE</span><span>CORTEX → SHUFFLE SOAR</span></div></>}
+          </div></div>
+        </article>)}</div>
       </section>
 
-      {/* STATEMENT */}
-      <section className="px-5 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24 lg:px-16">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="text-xs uppercase tracking-[0.35em] text-black/40">
-            Building & Learning
-          </p>
+      <section className="interlude"><div className="interlude-grid"/><p className="eyebrow">THE WAY I SEE IT</p><h2>Security is not<br/>just studied<span>.</span><br/><em>It&apos;s built.</em></h2><p>Curiosity is the starting point. Building, testing and sharing is how I make it count.</p></section>
 
-          <h2 className="mt-8 font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">
-            Security is better
-            <br />
-            understood by building.
-          </h2>
+      <section className="section-wrap skills-section"><div className="section-heading"><div><p className="eyebrow">02 / TOOLKIT</p><h2>My digital<br/><span>arsenal<span className="violet-dot">.</span></span></h2></div><p className="section-intro">Tools and technologies I use to investigate, create, automate and understand the systems around us.</p></div><div className="skills-grid">{skills.map((skill,i)=><div className="skill-pill" key={skill}><span>0{i+1}</span>{skill}<b>↗</b></div>)}</div></section>
 
-          <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-black/50">
-            My work focuses on practical exploration — from digital forensics
-            and network monitoring to security platforms and technical
-            communities.
-          </p>
-        </div>
-            </section>
-
+      <section className="leadership-banner"><div className="leadership-copy"><p className="eyebrow">03 / BEYOND THE CODE</p><h2>Building people<br/>who build things<span>.</span></h2><p>As Lead of CyberZee, I help turn cybersecurity curiosity into hands-on workshops, CTF experiences and a community where people learn by doing.</p><Link href="/leadership" className="button-primary">Explore my leadership <span>↗</span></Link></div><div className="leadership-art"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="leadership-core">CZ<span>.</span></div><div className="orbit-label label-a">COMMUNITY</div><div className="orbit-label label-b">LEARN / BUILD</div><div className="orbit-label label-c">CYBERZEE</div></div></section>
       <About />
-
       <Contact />
     </main>
   );
