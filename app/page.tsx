@@ -22,10 +22,10 @@ export default function Home() {
       <div className="entry-grain" />
       <div className="entry-glow entry-glow-one" /><div className="entry-glow entry-glow-two" />
       <div className="entry-frame">
-        <div className="entry-topline"><span>DK / PERSONAL PORTFOLIO</span><span>EST. 2026</span></div>
+        <div className="entry-topline"><span>DK / PERSONAL PORTFOLIO</span><span>INDEPENDENTLY BUILT</span></div>
         <div className="entry-content">
-          <div className="entry-photo-wrap entry-portrait-placeholder"><div className="entry-photo-ring" /><div className="entry-portrait-art"><span className="portrait-index">DK / 026</span><strong>DK<span>.</span></strong><i>ROOTED IN CURIOSITY<br/>DRIVEN BY SECURITY</i><div className="portrait-crosshair">+</div></div><span className="entry-photo-tag">CYBERSECURITY · DIGITAL FORENSICS</span></div>
-          <div className="entry-copy"><p className="entry-kicker"><i /> SECURITY MINDED. BUILT DIFFERENT.</p><h1>Divyanka<br/><em>Kirola<span>.</span></em></h1><p className="entry-description">I don’t just study how systems work. I get inside the details, investigate what breaks and build things that make them stronger.</p><button className="entry-button" onClick={() => setEntered(true)}>STEP INSIDE <span>↗</span></button><p className="entry-hint">CYBERSECURITY / DIGITAL FORENSICS / COMMUNITY</p></div>
+          <div className="entry-photo-wrap"><div className="entry-photo-ring" /><img className="entry-photo" src="/divyanka-entry.webp" alt="Divyanka Kirola" /><span className="entry-photo-tag">CYBERSECURITY · DIGITAL FORENSICS</span></div>
+          <div className="entry-copy"><p className="entry-kicker"><i /> CYBERSECURITY / DIGITAL FORENSICS</p><h1>Divyanka<br/><em>Kirola<span>.</span></em></h1><p className="entry-description">From digital forensics to network defence — I turn technical curiosity into tools, experiments and real-world impact.</p><button className="entry-button" onClick={() => setEntered(true)}>EXPLORE MY WORK <span>↗</span></button><p className="entry-hint">CYBERSECURITY / DIGITAL FORENSICS / COMMUNITY</p></div>
         </div>
         <div className="entry-bottomline"><span>01 — THE INTRODUCTION</span><span>SCROLL LESS · EXPLORE MORE</span></div>
       </div>
