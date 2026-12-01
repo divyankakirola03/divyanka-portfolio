@@ -66,6 +66,7 @@ export default function Home() {
             {project.visual==="vision" && <><div className="visual-kicker">COMPUTER VISION / REAL TIME</div><div className="hand-symbol">✋</div><b className="visual-big">GESTURE<br/>DETECTED</b><span className="vision-coord">x: 0.482 / y: 0.317</span></>}
             {project.visual==="soc" && <><div className="visual-kicker">SECURITY OPERATIONS CENTER</div><div className="soc-orbit"><i/><i/><i/><b>AI</b></div><div className="ctf-lines"><span>WAZUH → THEHIVE</span><span>CORTEX → SHUFFLE SOAR</span></div></>}
           </div></div>
+          </div>
         </article>)}</div>
       </section>
 
